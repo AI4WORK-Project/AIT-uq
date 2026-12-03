@@ -1,0 +1,1651 @@
+{
+  "policy": {
+    "mean": "Arithmetic mean of each numeric reading over all nonmissing source records per ID; no additional imputation.",
+    "flags": "Boolean columns renamed *_fraction; values are fractions of available records that were True.",
+    "metadata": "Nonmissing constant metadata retained; conflicting values left missing and listed in the audit.",
+    "dates": "Observed first/last timestamps; no artificial single effectiveDatetime.",
+    "use": "Descriptive person-level summaries; not inputs to the existing within-ID chronological training protocol."
+  },
+  "datasets": [
+    {
+      "source": "/home/joshua/mccp_lib_hygeia/datasets/project_hygeia/ai4work_education_completed.csv",
+      "output": "/home/joshua/mccp_lib_hygeia/datasets/project_hygeia/ai4work_education_completed_mean.csv",
+      "source_sha256": "81dce5a18f54d7b5e7783768f455d96990caa56b1086b8dc04b518ff2dbdad72",
+      "output_sha256": "e29d7869b8da3fb411660580e5b9ed663636234bc53e3e18898e59ffe8d48122",
+      "source_rows": 3862,
+      "output_rows": 36,
+      "ids_with_target": 18,
+      "numeric_means": [
+        "hr",
+        "minHr",
+        "maxHr",
+        "avgHr",
+        "medianHr",
+        "hrv",
+        "stress_index",
+        "daily_steps",
+        "daily_sleep",
+        "pre_aca_questionnaire_answer",
+        "post_aca_questionnaire_answer",
+        "gap_length_days"
+      ],
+      "boolean_fractions": {
+        "source_row_present": "source_row_present_fraction",
+        "avgHr_imputed": "avgHr_imputed_fraction",
+        "daily_sleep_imputed": "daily_sleep_imputed_fraction",
+        "daily_steps_imputed": "daily_steps_imputed_fraction",
+        "ever_avgHr": "ever_avgHr_fraction",
+        "ever_daily_sleep": "ever_daily_sleep_fraction",
+        "ever_daily_steps": "ever_daily_steps_fraction",
+        "ever_hrv": "ever_hrv_fraction",
+        "ever_stress_index": "ever_stress_index_fraction",
+        "hr_imputed": "hr_imputed_fraction",
+        "hrv_imputed": "hrv_imputed_fraction",
+        "maxHr_imputed": "maxHr_imputed_fraction",
+        "medianHr_imputed": "medianHr_imputed_fraction",
+        "minHr_imputed": "minHr_imputed_fraction",
+        "stress_index_imputed": "stress_index_imputed_fraction"
+      },
+      "constant_only_columns": [
+        "organizationId",
+        "type",
+        "course",
+        "age",
+        "gender",
+        "row_origin",
+        "imputation_id",
+        "uncertainty_band",
+        "missingness_summary",
+        "quality_flag",
+        "generator_version",
+        "random_seed"
+      ],
+      "metadata_conflicts": {
+        "1qwwClAoshc1Vy4kQ0OUBci0nkm1": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        },
+        "3oPWZsPwUhYghXhZ7h6Mp39H5uc2": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "5qLFPZEtpggyFi6q2EdagYex2uz1": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "median_hr_outside_range"
+          ]
+        },
+        "9ahNgbqRQ1Xm6GZV9KtY3eauTBn2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "median_hr_outside_range",
+            "zero_hr_block"
+          ]
+        },
+        "AcBtQmeu0uYK9MXZWUXYlc8ErzG3": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ],
+          "quality_flag": [
+            "zero_sleep_treated_missing",
+            "none"
+          ]
+        },
+        "E0OgxYI7PRgR7SQ1KiCgtn4HGko2": {
+          "uncertainty_band": [
+            "none",
+            "low"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "ordinary_missing_imputed"
+          ]
+        },
+        "F1jZrVE5vCf5IeUtyszhCSIRBU22": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "Iz0g0lUQvicd1TL6VUKYVL6S6ls2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "JsehA4dXErayIIYGnwR9Wrs062o1": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "MMjBpd9eSgaMMnBC28bHXkk4Xe53": {
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        },
+        "N4Dc5ul6kpSq94zKcjscS8b70tB2": {
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        },
+        "NKhXpKLWHMSXX4aZqniszRtdOmj2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        },
+        "OImKIFdbWhZxRHlJjmuY75hVdAz2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_hr_block"
+          ]
+        },
+        "Od9Bn50G2OSx6ADQvZepTl1kHyk2": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "QrupLhTLF4hepX3zposLceUPD8V2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "none",
+            "low",
+            "medium"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        },
+        "U58aoLcmbQOJ962FoBRoErwrjwF2": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "YBmE9V4X57aJ7M2OmkrWiN7FMjH2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "d8t1ORdteXOLQHpShhcl4mWoMjJ3": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "none",
+            "high"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "dPxRzS1atCfYWaNQYtzSYNnDml62": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        },
+        "f9toatmzg4bEylcSu0Y6JajK15x2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "median_hr_outside_range"
+          ]
+        },
+        "hfAWSwirANhpexvioEBvbuHrca72": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "l1vpJPEQv5aK8BNAtifYHsk9jdB2": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "ljQBQIFKQigB8XOBGfMGTvzGxqq1": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ],
+          "quality_flag": [
+            "none",
+            "median_hr_outside_range"
+          ]
+        },
+        "mSrbGtMVvoP0CpPOA1Ti5OEGmau1": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "none",
+            "high"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "oGV34yqqRkUEePS4c6zrLNxviyO2": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ],
+          "quality_flag": [
+            "none",
+            "median_hr_outside_range"
+          ]
+        },
+        "oevz2yaCMlXBhQvWXg5Zc9jMbRD2": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "qKUeBon8qnSKmj3z0iql0MeQSlG2": {
+          "uncertainty_band": [
+            "none",
+            "low"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "ordinary_missing_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_hr_block",
+            "median_hr_outside_range"
+          ]
+        },
+        "rX4bc3KvXHRSzKoE6QmlzSEIDE73": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "none",
+            "low"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed"
+          ]
+        },
+        "sbst8Eo0UMPAt5cDrMNmVX8a61k1": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "udas9xWr6YMTWgYtRF2EOfUlkZ23": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "vf8vd3A1rnPbI6M9dbmnJjvecDj1": {
+          "uncertainty_band": [
+            "low",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "zs9FeAmzKHZqiERdxThT90M9cq53": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "missingness_summary": [
+            "observed_or_ordinary_missing",
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed"
+          ],
+          "quality_flag": [
+            "none",
+            "zero_sleep_treated_missing"
+          ]
+        }
+      },
+      "nonmissing_numeric_counts_by_id": {
+        "1qwwClAoshc1Vy4kQ0OUBci0nkm1": {
+          "hr": 175,
+          "minHr": 175,
+          "maxHr": 175,
+          "avgHr": 175,
+          "medianHr": 175,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 175,
+          "daily_sleep": 175,
+          "pre_aca_questionnaire_answer": 3,
+          "post_aca_questionnaire_answer": 2,
+          "gap_length_days": 175
+        },
+        "3oPWZsPwUhYghXhZ7h6Mp39H5uc2": {
+          "hr": 79,
+          "minHr": 79,
+          "maxHr": 79,
+          "avgHr": 79,
+          "medianHr": 79,
+          "hrv": 0,
+          "stress_index": 79,
+          "daily_steps": 79,
+          "daily_sleep": 79,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 79
+        },
+        "5qLFPZEtpggyFi6q2EdagYex2uz1": {
+          "hr": 313,
+          "minHr": 313,
+          "maxHr": 313,
+          "avgHr": 313,
+          "medianHr": 313,
+          "hrv": 313,
+          "stress_index": 313,
+          "daily_steps": 313,
+          "daily_sleep": 313,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 313
+        },
+        "9ahNgbqRQ1Xm6GZV9KtY3eauTBn2": {
+          "hr": 184,
+          "minHr": 184,
+          "maxHr": 184,
+          "avgHr": 184,
+          "medianHr": 184,
+          "hrv": 0,
+          "stress_index": 184,
+          "daily_steps": 184,
+          "daily_sleep": 184,
+          "pre_aca_questionnaire_answer": 2,
+          "post_aca_questionnaire_answer": 2,
+          "gap_length_days": 184
+        },
+        "AcBtQmeu0uYK9MXZWUXYlc8ErzG3": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 36,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 36
+        },
+        "E0OgxYI7PRgR7SQ1KiCgtn4HGko2": {
+          "hr": 13,
+          "minHr": 13,
+          "maxHr": 13,
+          "avgHr": 13,
+          "medianHr": 13,
+          "hrv": 13,
+          "stress_index": 13,
+          "daily_steps": 13,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 13
+        },
+        "F1jZrVE5vCf5IeUtyszhCSIRBU22": {
+          "hr": 80,
+          "minHr": 80,
+          "maxHr": 80,
+          "avgHr": 80,
+          "medianHr": 80,
+          "hrv": 80,
+          "stress_index": 80,
+          "daily_steps": 80,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 5,
+          "post_aca_questionnaire_answer": 3,
+          "gap_length_days": 80
+        },
+        "HMf1KlcLIjar2arWFWvNFcMzMek2": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 3,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 3
+        },
+        "Iz0g0lUQvicd1TL6VUKYVL6S6ls2": {
+          "hr": 5,
+          "minHr": 5,
+          "maxHr": 5,
+          "avgHr": 5,
+          "medianHr": 5,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 5,
+          "daily_sleep": 5,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 5
+        },
+        "JsehA4dXErayIIYGnwR9Wrs062o1": {
+          "hr": 344,
+          "minHr": 344,
+          "maxHr": 344,
+          "avgHr": 344,
+          "medianHr": 344,
+          "hrv": 344,
+          "stress_index": 344,
+          "daily_steps": 344,
+          "daily_sleep": 344,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 344
+        },
+        "MMjBpd9eSgaMMnBC28bHXkk4Xe53": {
+          "hr": 93,
+          "minHr": 93,
+          "maxHr": 93,
+          "avgHr": 93,
+          "medianHr": 93,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 93,
+          "daily_sleep": 93,
+          "pre_aca_questionnaire_answer": 1,
+          "post_aca_questionnaire_answer": 1,
+          "gap_length_days": 93
+        },
+        "N4Dc5ul6kpSq94zKcjscS8b70tB2": {
+          "hr": 46,
+          "minHr": 46,
+          "maxHr": 46,
+          "avgHr": 46,
+          "medianHr": 46,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 46,
+          "daily_sleep": 46,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 46
+        },
+        "NKhXpKLWHMSXX4aZqniszRtdOmj2": {
+          "hr": 105,
+          "minHr": 105,
+          "maxHr": 105,
+          "avgHr": 105,
+          "medianHr": 105,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 105,
+          "daily_sleep": 105,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 105
+        },
+        "OImKIFdbWhZxRHlJjmuY75hVdAz2": {
+          "hr": 51,
+          "minHr": 51,
+          "maxHr": 51,
+          "avgHr": 51,
+          "medianHr": 51,
+          "hrv": 0,
+          "stress_index": 51,
+          "daily_steps": 51,
+          "daily_sleep": 51,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 51
+        },
+        "Od9Bn50G2OSx6ADQvZepTl1kHyk2": {
+          "hr": 116,
+          "minHr": 116,
+          "maxHr": 116,
+          "avgHr": 116,
+          "medianHr": 116,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 116,
+          "daily_sleep": 116,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 116
+        },
+        "QrupLhTLF4hepX3zposLceUPD8V2": {
+          "hr": 65,
+          "minHr": 65,
+          "maxHr": 65,
+          "avgHr": 65,
+          "medianHr": 65,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 65,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 65
+        },
+        "U58aoLcmbQOJ962FoBRoErwrjwF2": {
+          "hr": 42,
+          "minHr": 42,
+          "maxHr": 42,
+          "avgHr": 42,
+          "medianHr": 42,
+          "hrv": 42,
+          "stress_index": 42,
+          "daily_steps": 42,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 42
+        },
+        "YBmE9V4X57aJ7M2OmkrWiN7FMjH2": {
+          "hr": 183,
+          "minHr": 183,
+          "maxHr": 183,
+          "avgHr": 183,
+          "medianHr": 183,
+          "hrv": 183,
+          "stress_index": 183,
+          "daily_steps": 183,
+          "daily_sleep": 183,
+          "pre_aca_questionnaire_answer": 3,
+          "post_aca_questionnaire_answer": 1,
+          "gap_length_days": 183
+        },
+        "cyfu0nRL5yelE3UxIpQYVgiDHV63": {
+          "hr": 125,
+          "minHr": 125,
+          "maxHr": 125,
+          "avgHr": 125,
+          "medianHr": 125,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 125,
+          "daily_sleep": 125,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 125
+        },
+        "d8t1ORdteXOLQHpShhcl4mWoMjJ3": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 116,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 116
+        },
+        "dPxRzS1atCfYWaNQYtzSYNnDml62": {
+          "hr": 131,
+          "minHr": 131,
+          "maxHr": 131,
+          "avgHr": 131,
+          "medianHr": 131,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 131,
+          "daily_sleep": 131,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 131
+        },
+        "f9toatmzg4bEylcSu0Y6JajK15x2": {
+          "hr": 251,
+          "minHr": 251,
+          "maxHr": 251,
+          "avgHr": 251,
+          "medianHr": 251,
+          "hrv": 0,
+          "stress_index": 251,
+          "daily_steps": 251,
+          "daily_sleep": 251,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 251
+        },
+        "fLfKWyRGTsM1XaMFP8ggY90bwO93": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 31,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 31
+        },
+        "hfAWSwirANhpexvioEBvbuHrca72": {
+          "hr": 83,
+          "minHr": 83,
+          "maxHr": 83,
+          "avgHr": 83,
+          "medianHr": 83,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 83,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 83
+        },
+        "l1vpJPEQv5aK8BNAtifYHsk9jdB2": {
+          "hr": 33,
+          "minHr": 33,
+          "maxHr": 33,
+          "avgHr": 33,
+          "medianHr": 33,
+          "hrv": 33,
+          "stress_index": 33,
+          "daily_steps": 33,
+          "daily_sleep": 33,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 33
+        },
+        "ljQBQIFKQigB8XOBGfMGTvzGxqq1": {
+          "hr": 150,
+          "minHr": 150,
+          "maxHr": 150,
+          "avgHr": 150,
+          "medianHr": 150,
+          "hrv": 0,
+          "stress_index": 150,
+          "daily_steps": 150,
+          "daily_sleep": 150,
+          "pre_aca_questionnaire_answer": 1,
+          "post_aca_questionnaire_answer": 1,
+          "gap_length_days": 150
+        },
+        "mSrbGtMVvoP0CpPOA1Ti5OEGmau1": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 140,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 140
+        },
+        "oGV34yqqRkUEePS4c6zrLNxviyO2": {
+          "hr": 118,
+          "minHr": 118,
+          "maxHr": 118,
+          "avgHr": 118,
+          "medianHr": 118,
+          "hrv": 0,
+          "stress_index": 118,
+          "daily_steps": 118,
+          "daily_sleep": 118,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 118
+        },
+        "oevz2yaCMlXBhQvWXg5Zc9jMbRD2": {
+          "hr": 78,
+          "minHr": 78,
+          "maxHr": 78,
+          "avgHr": 78,
+          "medianHr": 78,
+          "hrv": 78,
+          "stress_index": 78,
+          "daily_steps": 78,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 78
+        },
+        "qKUeBon8qnSKmj3z0iql0MeQSlG2": {
+          "hr": 281,
+          "minHr": 281,
+          "maxHr": 281,
+          "avgHr": 281,
+          "medianHr": 281,
+          "hrv": 0,
+          "stress_index": 281,
+          "daily_steps": 281,
+          "daily_sleep": 281,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 281
+        },
+        "rX4bc3KvXHRSzKoE6QmlzSEIDE73": {
+          "hr": 243,
+          "minHr": 243,
+          "maxHr": 243,
+          "avgHr": 243,
+          "medianHr": 243,
+          "hrv": 243,
+          "stress_index": 243,
+          "daily_steps": 243,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 1,
+          "gap_length_days": 243
+        },
+        "sbst8Eo0UMPAt5cDrMNmVX8a61k1": {
+          "hr": 37,
+          "minHr": 37,
+          "maxHr": 37,
+          "avgHr": 37,
+          "medianHr": 37,
+          "hrv": 0,
+          "stress_index": 37,
+          "daily_steps": 37,
+          "daily_sleep": 37,
+          "pre_aca_questionnaire_answer": 1,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 37
+        },
+        "udas9xWr6YMTWgYtRF2EOfUlkZ23": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 40,
+          "daily_sleep": 40,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 40
+        },
+        "vf8vd3A1rnPbI6M9dbmnJjvecDj1": {
+          "hr": 32,
+          "minHr": 32,
+          "maxHr": 32,
+          "avgHr": 32,
+          "medianHr": 32,
+          "hrv": 32,
+          "stress_index": 32,
+          "daily_steps": 32,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 32
+        },
+        "vpuhPgg3V9bVg8tv9K81k54ey2P2": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 0,
+          "daily_sleep": 0,
+          "pre_aca_questionnaire_answer": 1,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 1
+        },
+        "zs9FeAmzKHZqiERdxThT90M9cq53": {
+          "hr": 39,
+          "minHr": 39,
+          "maxHr": 39,
+          "avgHr": 39,
+          "medianHr": 39,
+          "hrv": 0,
+          "stress_index": 0,
+          "daily_steps": 39,
+          "daily_sleep": 39,
+          "pre_aca_questionnaire_answer": 0,
+          "post_aca_questionnaire_answer": 0,
+          "gap_length_days": 39
+        }
+      }
+    },
+    {
+      "source": "/home/joshua/mccp_lib_hygeia/datasets/project_hygeia/ai4work_healthcare_completed.csv",
+      "output": "/home/joshua/mccp_lib_hygeia/datasets/project_hygeia/ai4work_healthcare_completed_mean.csv",
+      "source_sha256": "538a064e07971c998913b885712f9078ef9da428e169dc983d2b74039690159a",
+      "output_sha256": "ffe9d712a5af83fe7298245cddde8689f183bf7d6a784f6bf3120786df08bcb8",
+      "source_rows": 2928,
+      "output_rows": 20,
+      "ids_with_target": 20,
+      "numeric_means": [
+        "hr",
+        "minHr",
+        "maxHr",
+        "avgHr",
+        "medianHr",
+        "hrv",
+        "stress_index",
+        "pre_shift_questionnaire",
+        "post_shift_questionnaire",
+        "gap_length_days"
+      ],
+      "boolean_fractions": {
+        "source_row_present": "source_row_present_fraction",
+        "avgHr_imputed": "avgHr_imputed_fraction",
+        "ever_avgHr": "ever_avgHr_fraction",
+        "ever_hrv": "ever_hrv_fraction",
+        "ever_stress_index": "ever_stress_index_fraction",
+        "hr_imputed": "hr_imputed_fraction",
+        "hrv_imputed": "hrv_imputed_fraction",
+        "maxHr_imputed": "maxHr_imputed_fraction",
+        "medianHr_imputed": "medianHr_imputed_fraction",
+        "minHr_imputed": "minHr_imputed_fraction",
+        "stress_index_imputed": "stress_index_imputed_fraction"
+      },
+      "constant_only_columns": [
+        "organizationId",
+        "age",
+        "gender",
+        "row_origin",
+        "imputation_id",
+        "uncertainty_band",
+        "missingness_summary",
+        "quality_flag",
+        "generator_version",
+        "random_seed"
+      ],
+      "metadata_conflicts": {
+        "AGr54gphPsXysenGDkxRZtPsbPr1": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "Ddqzzg5FWrQ5euagYGJppb2AgX83": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "IWN5h4HSqyVpKxGTjfofqLJXhOI2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "K8LTO4VMXkcCdFGfvdzhv5sC6362": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "KxErB8qgOJNTDSvdxSA9pofcBT52": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "LIZZjxHzQ8XxqI2IdjDHW5DyUSb2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "QD0K4lonXsaHJpwsrnXEoIsCczA2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "high",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "observed_or_ordinary_missing",
+            "calendar_gap_imputed"
+          ]
+        },
+        "R4RAfAcDkXSN5lAl3XQXtes0BL33": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "VhTEUUiBgESTJ9L0pMYPhLfLVP52": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "WAYGx5VQS7ZTvxD8t0tlWkxfGyj2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "YPxpZXLstPeJi11HSl8hN0ffdEC2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "a9FYpXpMsNgYKJiyVot0NY6PT3M2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "medium",
+            "none",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "hO3c6MfuX9gwhFaKZ1W7AygpGp62": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "jNvkUT4Q55ah1JC2MHuLKHGdafK2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "kFgXbMM1EmfWlQlcharHObxOMFa2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "ksJgYCdKQEfgqIN7ChQL7KMCOJJ2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "npjtgxu2pvVTVae1MiHeaELTQ2C2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "medium",
+            "none"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "rJxRKv2ov7aIXsQWHIidJvoUe333": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium",
+            "high"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "tEmKgLMRFcXgfr5Cbt11HwKpG903": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "high",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        },
+        "yykizjhpJqXyVvxJyt1Dm0ry44c2": {
+          "row_origin": [
+            "observed",
+            "calendar_gap"
+          ],
+          "uncertainty_band": [
+            "low",
+            "none",
+            "medium"
+          ],
+          "missingness_summary": [
+            "ordinary_missing_imputed",
+            "calendar_gap_imputed",
+            "observed_or_ordinary_missing"
+          ]
+        }
+      },
+      "nonmissing_numeric_counts_by_id": {
+        "AGr54gphPsXysenGDkxRZtPsbPr1": {
+          "hr": 195,
+          "minHr": 195,
+          "maxHr": 195,
+          "avgHr": 195,
+          "medianHr": 195,
+          "hrv": 195,
+          "stress_index": 195,
+          "pre_shift_questionnaire": 26,
+          "post_shift_questionnaire": 1,
+          "gap_length_days": 195
+        },
+        "Ddqzzg5FWrQ5euagYGJppb2AgX83": {
+          "hr": 0,
+          "minHr": 0,
+          "maxHr": 0,
+          "avgHr": 0,
+          "medianHr": 0,
+          "hrv": 0,
+          "stress_index": 238,
+          "pre_shift_questionnaire": 5,
+          "post_shift_questionnaire": 5,
+          "gap_length_days": 238
+        },
+        "IWN5h4HSqyVpKxGTjfofqLJXhOI2": {
+          "hr": 166,
+          "minHr": 166,
+          "maxHr": 166,
+          "avgHr": 166,
+          "medianHr": 166,
+          "hrv": 166,
+          "stress_index": 166,
+          "pre_shift_questionnaire": 71,
+          "post_shift_questionnaire": 4,
+          "gap_length_days": 166
+        },
+        "K8LTO4VMXkcCdFGfvdzhv5sC6362": {
+          "hr": 145,
+          "minHr": 145,
+          "maxHr": 145,
+          "avgHr": 145,
+          "medianHr": 145,
+          "hrv": 145,
+          "stress_index": 145,
+          "pre_shift_questionnaire": 41,
+          "post_shift_questionnaire": 2,
+          "gap_length_days": 145
+        },
+        "KxErB8qgOJNTDSvdxSA9pofcBT52": {
+          "hr": 78,
+          "minHr": 78,
+          "maxHr": 78,
+          "avgHr": 78,
+          "medianHr": 78,
+          "hrv": 78,
+          "stress_index": 78,
+          "pre_shift_questionnaire": 31,
+          "post_shift_questionnaire": 5,
+          "gap_length_days": 78
+        },
+        "LIZZjxHzQ8XxqI2IdjDHW5DyUSb2": {
+          "hr": 189,
+          "minHr": 189,
+          "maxHr": 189,
+          "avgHr": 189,
+          "medianHr": 189,
+          "hrv": 189,
+          "stress_index": 189,
+          "pre_shift_questionnaire": 25,
+          "post_shift_questionnaire": 3,
+          "gap_length_days": 189
+        },
+        "QD0K4lonXsaHJpwsrnXEoIsCczA2": {
+          "hr": 167,
+          "minHr": 167,
+          "maxHr": 167,
+          "avgHr": 167,
+          "medianHr": 167,
+          "hrv": 167,
+          "stress_index": 167,
+          "pre_shift_questionnaire": 88,
+          "post_shift_questionnaire": 3,
+          "gap_length_days": 167
+        },
+        "R4RAfAcDkXSN5lAl3XQXtes0BL33": {
+          "hr": 89,
+          "minHr": 89,
+          "maxHr": 89,
+          "avgHr": 89,
+          "medianHr": 89,
+          "hrv": 89,
+          "stress_index": 89,
+          "pre_shift_questionnaire": 34,
+          "post_shift_questionnaire": 2,
+          "gap_length_days": 89
+        },
+        "VhTEUUiBgESTJ9L0pMYPhLfLVP52": {
+          "hr": 69,
+          "minHr": 69,
+          "maxHr": 69,
+          "avgHr": 69,
+          "medianHr": 69,
+          "hrv": 69,
+          "stress_index": 69,
+          "pre_shift_questionnaire": 27,
+          "post_shift_questionnaire": 3,
+          "gap_length_days": 69
+        },
+        "WAYGx5VQS7ZTvxD8t0tlWkxfGyj2": {
+          "hr": 81,
+          "minHr": 81,
+          "maxHr": 81,
+          "avgHr": 81,
+          "medianHr": 81,
+          "hrv": 81,
+          "stress_index": 81,
+          "pre_shift_questionnaire": 28,
+          "post_shift_questionnaire": 2,
+          "gap_length_days": 81
+        },
+        "YPxpZXLstPeJi11HSl8hN0ffdEC2": {
+          "hr": 153,
+          "minHr": 153,
+          "maxHr": 153,
+          "avgHr": 153,
+          "medianHr": 153,
+          "hrv": 153,
+          "stress_index": 153,
+          "pre_shift_questionnaire": 24,
+          "post_shift_questionnaire": 0,
+          "gap_length_days": 153
+        },
+        "a9FYpXpMsNgYKJiyVot0NY6PT3M2": {
+          "hr": 123,
+          "minHr": 123,
+          "maxHr": 123,
+          "avgHr": 123,
+          "medianHr": 123,
+          "hrv": 123,
+          "stress_index": 123,
+          "pre_shift_questionnaire": 28,
+          "post_shift_questionnaire": 2,
+          "gap_length_days": 123
+        },
+        "hO3c6MfuX9gwhFaKZ1W7AygpGp62": {
+          "hr": 243,
+          "minHr": 243,
+          "maxHr": 243,
+          "avgHr": 243,
+          "medianHr": 243,
+          "hrv": 243,
+          "stress_index": 243,
+          "pre_shift_questionnaire": 60,
+          "post_shift_questionnaire": 5,
+          "gap_length_days": 243
+        },
+        "jNvkUT4Q55ah1JC2MHuLKHGdafK2": {
+          "hr": 50,
+          "minHr": 50,
+          "maxHr": 50,
+          "avgHr": 50,
+          "medianHr": 50,
+          "hrv": 50,
+          "stress_index": 50,
+          "pre_shift_questionnaire": 27,
+          "post_shift_questionnaire": 1,
+          "gap_length_days": 50
+        },
+        "kFgXbMM1EmfWlQlcharHObxOMFa2": {
+          "hr": 133,
+          "minHr": 133,
+          "maxHr": 133,
+          "avgHr": 133,
+          "medianHr": 133,
+          "hrv": 133,
+          "stress_index": 133,
+          "pre_shift_questionnaire": 29,
+          "post_shift_questionnaire": 5,
+          "gap_length_days": 133
+        },
+        "ksJgYCdKQEfgqIN7ChQL7KMCOJJ2": {
+          "hr": 210,
+          "minHr": 210,
+          "maxHr": 210,
+          "avgHr": 210,
+          "medianHr": 210,
+          "hrv": 210,
+          "stress_index": 210,
+          "pre_shift_questionnaire": 23,
+          "post_shift_questionnaire": 6,
+          "gap_length_days": 210
+        },
+        "npjtgxu2pvVTVae1MiHeaELTQ2C2": {
+          "hr": 234,
+          "minHr": 234,
+          "maxHr": 234,
+          "avgHr": 234,
+          "medianHr": 234,
+          "hrv": 234,
+          "stress_index": 234,
+          "pre_shift_questionnaire": 82,
+          "post_shift_questionnaire": 2,
+          "gap_length_days": 234
+        },
+        "rJxRKv2ov7aIXsQWHIidJvoUe333": {
+          "hr": 221,
+          "minHr": 221,
+          "maxHr": 221,
+          "avgHr": 221,
+          "medianHr": 221,
+          "hrv": 221,
+          "stress_index": 221,
+          "pre_shift_questionnaire": 53,
+          "post_shift_questionnaire": 3,
+          "gap_length_days": 221
+        },
+        "tEmKgLMRFcXgfr5Cbt11HwKpG903": {
+          "hr": 88,
+          "minHr": 88,
+          "maxHr": 88,
+          "avgHr": 88,
+          "medianHr": 88,
+          "hrv": 88,
+          "stress_index": 88,
+          "pre_shift_questionnaire": 31,
+          "post_shift_questionnaire": 3,
+          "gap_length_days": 88
+        },
+        "yykizjhpJqXyVvxJyt1Dm0ry44c2": {
+          "hr": 56,
+          "minHr": 56,
+          "maxHr": 56,
+          "avgHr": 56,
+          "medianHr": 56,
+          "hrv": 56,
+          "stress_index": 56,
+          "pre_shift_questionnaire": 14,
+          "post_shift_questionnaire": 2,
+          "gap_length_days": 56
+        }
+      }
+    }
+  ]
+}

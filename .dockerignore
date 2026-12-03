@@ -1,0 +1,38 @@
+# Only the locked environment and runtime source belong in the build context.
+# Local CSVs, fitted weights, results, virtualenvs and optional helpers stay out.
+**
+!docker/
+!docker/Dockerfile
+!.dockerignore
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!configs/
+!configs/__init__.py
+!configs/hygeia_healthcare.yaml
+!configs/hygeia_education.yaml
+!healthcare/
+!healthcare/**
+!mccp_lib/
+!mccp_lib/**
+!scripts/
+!scripts/**
+
+# QoL stays outside both the image and its build context.
+**/[qQ][oO][lL]*/
+**/qol*.yaml
+**/qol*.yml
+
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.pt
+**/*.pth
+**/*.onnx
+**/*.h5
+**/*.ckpt
+**/*.joblib
+**/*.pkl

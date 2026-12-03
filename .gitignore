@@ -1,0 +1,22 @@
+*__pycache__
+.venv/
+extra_trees_regressor.py
+*.egg-info/
+.pytest_cache/
+/tests/
+outputs/*
+!outputs/.gitignore
+smoke_outputs/
+.cache/
+/docs/
+helper_scripts/
+qol_healthcare/
+/models/healthcare/
+/models/education/
+/calibration_results/
+/preprocessing/
+# QoL is a separate local evaluation, excluded from this HYGEIA repository.
+/datasets/[qQ][oO][lL]*/
+/configs/qol*.yaml
+/configs/qol*.yml
+/results/**/qol*/

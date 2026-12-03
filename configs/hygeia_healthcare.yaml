@@ -1,0 +1,252 @@
+# HYGEIA healthcare: preserved features, training settings and model selection.
+schema_version: 1
+dataset: healthcare
+target: stress_index
+features:
+- hr
+- minHr
+- maxHr
+- avgHr
+- medianHr
+- hrv
+fixed_parameters:
+  Random Forest:
+    model__max_depth: 8
+    model__max_features: 0.7
+    model__min_samples_leaf: 2
+  Extra Trees:
+    model__max_depth: 8
+    model__max_features: 0.7
+    model__min_samples_leaf: 2
+  Histogram Gradient Boosting:
+    model__l2_regularization: 1.0
+    model__learning_rate: 0.04
+    model__max_leaf_nodes: 7
+  Neural Network:
+    model__alpha: 0.1
+    model__hidden_layer_sizes:
+    - 32
+    model__learning_rate_init: 0.005
+  Ridge Regression:
+    model__alpha: 0.01
+  Linear Regression: {}
+  XGBoost: {}
+  CatBoost: {}
+defaults:
+  seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  mc_samples: 20
+  dropout_samples: 100
+  epochs: 500
+  jobs: 4
+  alpha: 0.05
+  calibration_fraction: 0.25
+  experts: 4
+  balance_weight: 0.01
+  tune: false
+  tune_objective: rmse
+model_defaults:
+  Random Forest:
+    n_estimators: 250
+  Extra Trees:
+    n_estimators: 250
+  Histogram Gradient Boosting:
+    max_iter: 200
+  Neural Network:
+    activation: relu
+    solver: adam
+    max_iter: 800
+    early_stopping: true
+    validation_fraction: 0.15
+    n_iter_no_change: 30
+  Ridge Regression: {}
+  Linear Regression: {}
+  XGBoost:
+    n_estimators: 300
+    max_depth: 3
+    learning_rate: 0.03
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    objective: reg:squarederror
+    verbosity: 0
+  CatBoost:
+    iterations: 300
+    depth: 5
+    learning_rate: 0.03
+    loss_function: RMSE
+    l2_leaf_reg: 3.0
+    verbose: 0
+    allow_writing_files: false
+model_groups:
+  authored:
+  - Random Forest
+  - Extra Trees
+  - Histogram Gradient Boosting
+  - Neural Network
+  - Ridge Regression
+  - Linear Regression
+  boosting:
+  - XGBoost
+  - CatBoost
+selection_seeds:
+  authored: 20261107
+  boosting: 42
+search_spaces:
+  authored:
+    Random Forest:
+      max_depth:
+      - null
+      - 8
+      min_samples_leaf:
+      - 2
+      - 5
+      max_features:
+      - 0.7
+      - 1.0
+    Extra Trees:
+      max_depth:
+      - null
+      - 8
+      min_samples_leaf:
+      - 2
+      - 5
+      max_features:
+      - 0.7
+      - 1.0
+    Histogram Gradient Boosting:
+      learning_rate:
+      - 0.04
+      - 0.08
+      max_leaf_nodes:
+      - 7
+      - 15
+      l2_regularization:
+      - 1.0
+      - 5.0
+    Neural Network:
+      hidden_layer_sizes:
+      - - 8
+      - - 16
+      - - 32
+      - - 16
+        - 8
+      - - 32
+        - 16
+      alpha:
+      - 0.01
+      - 0.1
+      learning_rate_init:
+      - 0.001
+      - 0.005
+    Ridge Regression:
+      alpha:
+      - 0.01
+      - 0.1
+      - 1.0
+      - 10.0
+      - 100.0
+    Linear Regression: {}
+    XGBoost: {}
+    CatBoost: {}
+  tuning:
+    Random Forest:
+      max_depth:
+      - null
+      - 3
+      - 8
+      min_samples_leaf:
+      - 1
+      - 2
+      - 5
+      - 8
+      max_features:
+      - 0.5
+      - 0.7
+      - 1.0
+    Extra Trees:
+      max_depth:
+      - null
+      - 3
+      - 8
+      min_samples_leaf:
+      - 1
+      - 2
+      - 5
+      - 8
+      max_features:
+      - 0.5
+      - 0.7
+      - 1.0
+    Histogram Gradient Boosting:
+      learning_rate:
+      - 0.04
+      - 0.08
+      max_leaf_nodes:
+      - 7
+      - 15
+      l2_regularization:
+      - 1.0
+      - 5.0
+    Neural Network:
+      hidden_layer_sizes:
+      - - 8
+      - - 16
+      - - 32
+      - - 16
+        - 8
+      - - 32
+        - 16
+      alpha:
+      - 0.01
+      - 0.1
+      learning_rate_init:
+      - 0.001
+      - 0.005
+    Ridge Regression:
+      alpha:
+      - 0.001
+      - 0.01
+      - 0.1
+      - 1.0
+      - 10.0
+      - 100.0
+      - 1000.0
+      - 10000.0
+      - 100000.0
+      - 1000000.0
+      positive:
+      - false
+      - true
+    Linear Regression: {}
+    XGBoost:
+      n_estimators:
+      - 200
+      - 300
+      - 500
+      max_depth:
+      - 2
+      - 3
+      - 5
+      learning_rate:
+      - 0.01
+      - 0.03
+      - 0.1
+    CatBoost:
+      iterations:
+      - 200
+      - 300
+      - 500
+      depth:
+      - 3
+      - 5
+      - 7
+      learning_rate:
+      - 0.01
+      - 0.03
+      - 0.1

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mccp-lib"
+version = "0.1.0"
+description = "Monte Carlo Conformal Prediction for computer vision and machine learning"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Alexia Toumpa", email = "alexia.toumpa@york.ac.uk" },
+]
+dependencies = [
+  # The uv environment intentionally uses a mutually compatible set.
+  # Requirements.txt remains unchanged as the legacy/Conda reference.
+  "tensorflow==2.15.1",
+  "pandas==2.2.3",
+  "tqdm==4.67.1",
+  "scikit-learn==1.6.1",
+  "pillow==11.1.0",
+  "matplotlib==3.10.1",
+  "tf2onnx==1.16.1",
+  "onnxruntime==1.21.0",
+  "torch==2.8.0",
+  "torchvision==0.23.0",
+  "pyyaml==6.0.2",
+  "opencv-python==4.11.0.86",
+  "imgaug==0.4.0",
+  "transformers==5.9.0",
+  "timm==1.0.27",
+  "numpy==1.26.4",
+  "pycocotools==2.0.10",
+  "seaborn==0.13.2",
+  "scipy==1.15.2",
+  "ultralytics",
+  "xgboost>=3.2.0",
+  "catboost>=1.2.10",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "black>=25,<26",
+  "flake8>=7,<8",
+  "mypy>=1.15,<2",
+]
+
+[project.scripts]
+mccp-smoke = "mccp_lib.cli.smoke:main"
+
+[tool.setuptools.packages.find]
+include = ["mccp_lib*", "healthcare*", "scripts*", "configs*"]
+
+[tool.setuptools.package-data]
+mccp_lib = [
+  "configs/*.yaml",
+  "configs/*.yml",
+  "configs/*.json",
+]
+configs = ["hygeia_healthcare.yaml", "hygeia_education.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
