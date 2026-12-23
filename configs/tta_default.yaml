@@ -1,0 +1,25 @@
+# TTA pipeline configuration
+# Supported augmentations:
+# - Any exact imgaug augmenter class/function name from imgaug.augmenters
+#   (for example GaussianBlur, LinearContrast, AdditiveGaussianNoise, Multiply)
+
+pipeline:
+  random_order: false
+  augmentations:
+    - name: GaussianBlur
+      params:
+        sigma: [0.0, 0.5]
+
+    - name: LinearContrast
+      params:
+        alpha: [0.75, 1.5]
+
+    - name: AdditiveGaussianNoise
+      params:
+        scale: [0.0, 51.0]   # equivalent to 0.2 * 255
+        per_channel: true
+
+    - name: Multiply
+      params:
+        mul: [0.8, 1.2]
+        per_channel: 1.0

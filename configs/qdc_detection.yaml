@@ -1,0 +1,8 @@
+model:
+  type: "qdc_detection"
+  path: "models/qdc/detection.pt"
+  det_batch_size: 1
+data:
+  test_data: "/home/alexiatoumpa/data/QDC/Leaf_UTAD/Leaf_Detection_V26/test/images"
+  test_labels: "/home/alexiatoumpa/data/QDC/Leaf_UTAD/Leaf_Detection_V26/test/labels"
+  dataset_type: "qdc"

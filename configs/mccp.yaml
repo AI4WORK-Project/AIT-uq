@@ -1,0 +1,8 @@
+i_loicv: 1
+mccp:
+  k_reg: 5
+  lam_reg: 0.01
+  patience: 10
+  delta: 5e-4
+  max_mc: 30
+  alpha: 0.05

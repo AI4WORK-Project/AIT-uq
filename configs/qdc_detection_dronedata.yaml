@@ -1,0 +1,14 @@
+model:
+  type: "qdc_detection_dronedata"
+  path: "models/qdc/detection_dronedata.pt"
+  det_batch_size: 1
+data:
+  training_data: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/train/images"
+  training_labels: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/train/labels"
+  calibration_data: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/val/images"
+  calibration_labels: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/val/labels"
+  validation_data: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/test/images"
+  validation_labels: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/test/labels"
+  # test_data: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/val/images"
+  # test_labels: "/home/alexiatoumpa/data/QDC/Drone Leaf Data/val/labels"
+  dataset_type: "qdc_drone"

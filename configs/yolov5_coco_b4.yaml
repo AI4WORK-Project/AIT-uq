@@ -1,0 +1,9 @@
+model:
+  type: "yolov5" # ["cnn", "mqnn", "h5", "onnx", "torch", "resnet50", "yolov11", "yolov8", "yolov5", "detr", "fasterrcnn"]
+  path: "/home/alexiatoumpa/dev/Github/mccp_lib/models/yolo/yolov5n.pt"
+  det_batch_size: 4
+data:
+  test_data: "/home/alexiatoumpa/data/coco_yolo/images/val2017"
+  test_labels: "/home/alexiatoumpa/data/coco_yolo/labels/val2017"
+  dataset_type: "coco80"
+  # sequential_gt_selection_method: "last" 

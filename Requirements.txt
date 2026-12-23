@@ -1,0 +1,22 @@
+tensorflow==2.13.1
+pandas==2.2.3
+tqdm==4.67.1
+scikit-learn==1.6.1
+pillow==11.1.0
+matplotlib==3.10.1
+tf2onnx==1.16.1
+onnxruntime==1.21.0
+# torch>=2.0.0
+torch==2.8.0
+pyyaml>=6.0
+opencv-python==4.12.0.88
+imgaug==0.4.0
+transformers==5.9.0
+timm==1.0.27
+# numpy>=1.24.0,<2.0.0
+numpy==1.24.3
+# torchvision>=0.15.0
+torchvision==0.23.0
+pycocotools==2.0.10
+seaborn==0.13.2
+scipy==1.15.2
